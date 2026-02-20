@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Prediction Result</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg,#ff9966,#ff5e62);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            width: 450px;
+            animation: fadeIn 0.8s ease-in-out;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            color: #ff5e62;
+            margin-bottom: 15px;
+        }
+
+        .result-text {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .confidence {
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        img {
+            width: 220px;
+            margin: 20px 0;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        a {
+            display: inline-block;
+            padding: 10px 20px;
+            margin: 10px;
+            border-radius: 25px;
+            text-decoration: none;
+            background: linear-gradient(90deg,#ff9966,#ff5e62);
+            color: white;
+            font-size: 14px;
+            transition: 0.3s ease;
+        }
+
+        a:hover {
+            transform: scale(1.05);
+        }
+
+        @keyframes fadeIn {
+            from {opacity:0; transform: translateY(20px);}
+            to {opacity:1; transform: translateY(0);}
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <h2>Prediction Result</h2>
+
+    <div class="result-text">
+        {{ prediction_text }}
+    </div>
+
+    <div class="confidence">
+        Confidence: {{ confidence }}%
+    </div>
+
+    <!-- Correct Image Path -->
+    <img src="{{ url_for('static', filename='images/' + result_image) }}"
+         alt="Result Image">
+
+    <br>
+
+    <a href="/form">Predict Again</a>
+
+    <a href="/download_report/{{ prediction_text }}/{{ confidence }}">
+        Download PDF Report
+    </a>
+
+</div>
+
+</body>
+</html>
